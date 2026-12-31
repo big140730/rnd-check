@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://big140730.github.io/rnd-check/sitemap.xml
