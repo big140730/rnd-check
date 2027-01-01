@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>국가 R&amp;D 연구비 비목별 증빙 체크·사전 점검기 | 국가R&amp;D 연구비 점검</title>
+<meta name="description" content="국가 R&amp;D 연구비 5개 비목(인건비·회의비·출장비·재료비/연구활동비·외주용역/위탁)의 필수 증빙을 예/아니오/해당없음으로 점검해 누락 건수와 위험도(낮음·보통·주의)를 바로 계산합니다. 증빙 파일명 규칙 점검과 연구관리팀 전달용 요약 복사 기능. 브라우저 전용, 입력 내용 서버 전송 없음.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="canonical" href="https://big140730.github.io/rnd-check/evidence/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="국가R&amp;D 연구비 점검">
+<meta property="og:title" content="국가 R&amp;D 연구비 비목별 증빙 체크·사전 점검기">
+<meta property="og:description" content="인건비·회의비·출장비·재료비/연구활동비·외주용역/위탁 5개 비목 필수 증빙 체크리스트. 누락 건수와 위험도를 바로 계산하고, 파일명·요약 복사까지. 브라우저 전용.">
+<meta property="og:url" content="https://big140730.github.io/rnd-check/evidence/">
+<meta property="og:image" content="https://big140730.github.io/rnd-check/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="국가 R&amp;D 연구비 비목별 증빙 체크·사전 점검기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="국가 R&amp;D 연구비 비목별 증빙 체크·사전 점검기">
+<meta name="twitter:description" content="5개 비목 필수 증빙 체크리스트 · 누락 건수·위험도 즉시 계산 · 파일명 점검 · 요약 복사">
+<meta name="twitter:image" content="https://big140730.github.io/rnd-check/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230B1F3A'/%3E%3Cpath d='M10 7h8.2L24 12.6V25a1.6 1.6 0 0 1-1.6 1.6H10A1.6 1.6 0 0 1 8.4 25V8.6A1.6 1.6 0 0 1 10 7z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M13.4 17.6l2.4 2.4 4.4-4.9' fill='none' stroke='%23C8202E' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"국가 R&D 연구비 비목별 증빙 체크·사전 점검기","url":"https://big140730.github.io/rnd-check/evidence/","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"HTML5 지원 브라우저","isAccessibleForFree":true,"inLanguage":"ko","description":"국가 R&D 연구비 5개 비목(인건비·회의비·출장비·재료비/연구활동비·외주용역/위탁)의 필수 증빙을 예/아니오/해당없음으로 점검해 누락 건수와 위험도를 브라우저 안에서 계산하고, 증빙 파일명 규칙 점검과 전달용 요약 복사를 제공합니다. 입력 내용은 서버로 전송되지 않습니다.","publisher":{"@type":"Organization","name":"컴퍼니(jun)"}}
+</script>
+<style>
+@font-face{font-family:'Pretendard';src:url('../assets/fonts/Pretendard-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:'Pretendard';src:url('../assets/fonts/Pretendard-SemiBold.woff2') format('woff2');font-weight:500 600;font-style:normal;font-display:swap;}
+@font-face{font-family:'Pretendard';src:url('../assets/fonts/Pretendard-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;}
+@font-face{font-family:'Pretendard';src:url('../assets/fonts/Pretendard-ExtraBold.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap;}
+:root{
+  --navy:#0B1F3A;--navy-dark:#07162A;--navy-soft:#E7EDF5;--navy-wash:#F5F8FC;--navy-line:#C9D6E6;
+  --red:#C8202E;--red-dark:#A3151F;--red-soft:#FCEDEF;--red-line:#F0BFC4;
+  --ink:#14202E;--ink2:#2C3A4B;--muted:#4E5D6E;--muted2:#6B7888;--faint:#8B96A5;
+  --line:#E1E7EF;--soft:#F2F5F9;--white:#FFFFFF;
+  --ok:#128A4A;--ok-bg:#EAF8F0;--ok-line:#B7E4CB;
+  --mid:#9A6B00;--mid-bg:#FFF6DC;--mid-line:#EFD48A;
+  --hi:#C8202E;--hi-bg:#FCEDEF;--hi-line:#F0BFC4;
+  --r-lg:22px;--r-md:18px;--r-sm:13px;--pad:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--white);color:var(--ink);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;line-height:1.5;overflow-x:hidden;}
+a{color:inherit;text-decoration:none;}
+button{font:inherit;cursor:pointer;}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 var(--pad);}
+section[id]{scroll-margin-top:72px;}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid rgba(225,231,239,.9);}
+.topbar .wrap{height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.brand{display:inline-flex;align-items:center;gap:9px;flex:none;min-width:0;}
+.brand .mark{display:inline-flex;width:32px;height:32px;border-radius:10px;background:var(--navy);align-items:center;justify-content:center;flex:none;}
+.brand .ko{font-size:20px;font-weight:800;letter-spacing:-0.03em;line-height:1;white-space:nowrap;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:13px;padding:12px 15px;font-size:15px;font-weight:700;letter-spacing:-0.02em;border:0;transition:transform .12s ease,background .15s ease,box-shadow .15s ease;white-space:nowrap;line-height:1.2;text-align:center;}
+.btn:active{transform:scale(.98);}
+.btn-navy{background:var(--navy);color:#fff;box-shadow:0 6px 16px rgba(11,31,58,.2);}
+.btn-navy:hover{background:var(--navy-dark);}
+.btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);}
+.btn-ghost:hover{background:var(--soft);}
+.btn-sm{padding:10px 14px;font-size:14px;border-radius:11px;}
+.topbar .cta-group{display:flex;align-items:center;gap:8px;flex:none;}
+
+/* ---------- hero ---------- */
+.hero{padding:42px 0 20px;}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--navy-soft);color:var(--navy);font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;letter-spacing:-0.01em;max-width:100%;}
+h1{margin-top:18px;font-size:clamp(28px,5vw,50px);line-height:1.17;font-weight:800;letter-spacing:-0.035em;}
+h1 .red{color:var(--red);}
+.sub{margin-top:16px;font-size:clamp(16px,2.1vw,20px);color:var(--muted);font-weight:600;letter-spacing:-0.02em;line-height:1.48;}
+.sub b{color:var(--ink);font-weight:800;}
+.hero-note{margin-top:12px;font-size:13.5px;color:var(--faint);font-weight:500;line-height:1.55;letter-spacing:-0.01em;}
+
+/* ---------- section head ---------- */
+.sec{padding:30px 0 0;}
+.sec-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin-bottom:12px;}
+.sec-head h2{font-size:clamp(21px,3vw,29px);font-weight:800;letter-spacing:-0.03em;line-height:1.25;}
+.sec-head .tag{font-size:14px;color:var(--red);font-weight:700;letter-spacing:-0.01em;}
+.sec-lead{font-size:15.5px;color:var(--muted);font-weight:500;letter-spacing:-0.02em;line-height:1.62;margin-bottom:14px;}
+.sec-lead b{color:var(--ink);font-weight:700;}
+
+/* ---------- check grid ---------- */
+.gen{display:grid;grid-template-columns:minmax(0,1fr) 372px;grid-template-areas:"tabs tabs" "chk res";gap:14px 16px;align-items:start;}
+.tabs{grid-area:tabs;display:flex;flex-wrap:wrap;gap:6px;}
+.tab{padding:11px 15px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:14.5px;font-weight:700;color:var(--muted);letter-spacing:-0.02em;line-height:1.25;transition:background .15s ease,border-color .15s ease,color .15s ease;white-space:nowrap;}
+.tab:hover{border-color:#B9C6D6;}
+.tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 4px 12px rgba(11,31,58,.18);}
+.tab:focus-visible{outline:3px solid rgba(11,31,58,.3);outline-offset:2px;}
+
+.chk-col{grid-area:chk;min-width:0;}
+.cat-info{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;background:var(--navy-wash);border:1.5px solid var(--navy-line);border-radius:var(--r-sm);padding:13px 15px;margin-bottom:10px;}
+.cat-desc{flex:1 1 260px;min-width:0;font-size:13.8px;line-height:1.55;color:var(--ink2);font-weight:500;letter-spacing:-0.015em;}
+.cat-live{flex:none;font-size:12.8px;font-weight:800;letter-spacing:-0.01em;padding:6px 10px;border-radius:999px;background:#fff;border:1.5px solid var(--line);color:var(--muted);white-space:nowrap;}
+.cat-live.g-low{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok);}
+.cat-live.g-mid{background:var(--mid-bg);border-color:var(--mid-line);color:var(--mid);}
+.cat-live.g-high{background:var(--hi-bg);border-color:var(--hi-line);color:var(--hi);}
+
+.chk-list{display:flex;flex-direction:column;gap:8px;}
+.chk-item{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:var(--r-sm);padding:12px 13px;background:#fff;transition:border-color .15s ease,background .15s ease;}
+.chk-item.sel-yes{border-color:var(--ok-line);background:#FBFFFC;}
+.chk-item.sel-no{border-color:var(--hi-line);background:#FFFBFB;}
+.chk-item.sel-na{border-color:var(--line);background:var(--soft);}
+.chk-t{flex:1 1 auto;min-width:0;display:flex;gap:9px;align-items:flex-start;font-size:14.6px;line-height:1.5;font-weight:600;color:var(--ink);letter-spacing:-0.02em;}
+.chk-t .num{flex:none;display:inline-flex;width:23px;height:23px;border-radius:7px;background:var(--navy-soft);color:var(--navy);font-size:12.5px;font-weight:800;align-items:center;justify-content:center;margin-top:1px;}
+.chk-txt{min-width:0;}
+.chk-opts{flex:none;display:flex;gap:4px;}
+.seg{position:relative;display:inline-flex;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;}
+.seg span{display:inline-flex;align-items:center;justify-content:center;min-width:44px;padding:8px 9px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:-0.02em;line-height:1.1;white-space:nowrap;transition:background .12s ease,border-color .12s ease,color .12s ease;}
+.seg:hover span{border-color:#B9C6D6;}
+.seg input:focus-visible + span{outline:3px solid rgba(11,31,58,.3);outline-offset:2px;}
+.seg-yes input:checked + span{background:var(--ok);border-color:var(--ok);color:#fff;}
+.seg-no input:checked + span{background:var(--hi);border-color:var(--hi);color:#fff;}
+.seg-na input:checked + span{background:#5B6B7F;border-color:#5B6B7F;color:#fff;}
+
+/* ---------- result side ---------- */
+.res-col{grid-area:res;min-width:0;display:flex;flex-direction:column;gap:12px;position:sticky;top:74px;}
+.result{background:#fff;border:1.5px solid var(--navy-line);border-radius:var(--r-md);padding:16px;box-shadow:0 10px 28px rgba(11,31,58,.07);}
+.res-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;}
+.grade{display:inline-flex;align-items:center;font-size:12.5px;font-weight:800;padding:5px 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--soft);color:var(--muted);letter-spacing:-0.01em;white-space:nowrap;line-height:1.2;}
+.grade.g-low{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok);}
+.grade.g-mid{background:var(--mid-bg);border-color:var(--mid-line);color:var(--mid);}
+.grade.g-high{background:var(--hi);border-color:var(--hi);color:#fff;}
+.grade.g-none{background:var(--soft);border-color:var(--line);color:var(--muted);}
+.res-title{font-size:16.5px;font-weight:800;letter-spacing:-0.025em;line-height:1.35;color:var(--ink);}
+.res-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px;}
+.cnt{background:var(--soft);border-radius:11px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;}
+.cnt .cn{font-size:20px;font-weight:800;letter-spacing:-0.02em;line-height:1.15;color:var(--ink);}
+.cnt .cl{font-size:12px;font-weight:600;color:var(--muted2);letter-spacing:-0.01em;}
+.res-action{margin-top:11px;font-size:13.8px;line-height:1.58;color:var(--ink2);font-weight:500;letter-spacing:-0.015em;}
+.res-action b{color:var(--ink);font-weight:700;}
+.res-items{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:6px;max-height:270px;overflow-y:auto;}
+.res-items li{display:flex;gap:7px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--ink2);font-weight:500;letter-spacing:-0.015em;background:var(--soft);border-radius:9px;padding:8px 9px;}
+.res-items li .lv{flex:none;font-size:11px;font-weight:800;padding:3px 6px;border-radius:6px;margin-top:1px;white-space:nowrap;color:#fff;line-height:1.2;}
+.res-items li .lv.hi{background:var(--hi);}
+.res-items li .lv.info{background:#5B6B7F;}
+.res-items li b{color:var(--ink);font-weight:700;overflow-wrap:anywhere;}
+.res-cta{margin-top:13px;display:flex;flex-wrap:wrap;gap:7px;}
+.res-cta .btn{flex:1 1 auto;padding:11px 12px;font-size:14px;}
+.copy-state{display:block;margin-top:8px;font-size:13px;font-weight:700;color:var(--ok);letter-spacing:-0.01em;min-height:0;}
+.copy-state:empty{display:none;}
+.copy-state.err{color:var(--red);}
+.res-note{margin-top:11px;font-size:12.3px;color:var(--muted2);font-weight:500;line-height:1.55;letter-spacing:-0.01em;}
+.res-note b{font-weight:700;color:var(--muted);}
+
+.overall{background:#fff;border:1.5px solid var(--line);border-radius:var(--r-md);padding:14px 15px;}
+.ov-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;}
+.ov-head b{font-size:14.5px;font-weight:800;letter-spacing:-0.02em;}
+.ov-list{display:flex;flex-direction:column;gap:5px;}
+.ov{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:8px 10px;text-align:left;transition:border-color .12s ease,background .12s ease;}
+.ov:hover{border-color:#B9C6D6;}
+.ov.on{border-color:var(--navy);background:var(--navy-wash);}
+.ov-n{font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;min-width:0;overflow-wrap:anywhere;}
+.ov-s{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--muted2);white-space:nowrap;}
+.ov-s .grade{font-size:11px;padding:3px 7px;}
+.save-toggle{display:flex;align-items:flex-start;gap:8px;margin-top:11px;font-size:12.5px;line-height:1.45;color:var(--muted2);font-weight:500;letter-spacing:-0.01em;cursor:pointer;}
+.save-toggle input{flex:none;width:16px;height:16px;margin-top:1px;accent-color:var(--navy);}
+.save-note{display:block;margin-top:6px;font-size:12px;font-weight:700;color:var(--ok);min-height:0;}
+.save-note:empty{display:none;}
+
+/* ---------- filename check ---------- */
+.fn-card{background:#fff;border:1.5px solid var(--line);border-radius:var(--r-lg);padding:18px;box-shadow:0 10px 30px rgba(11,31,58,.04);}
+.fn-label{display:block;font-size:13.5px;font-weight:700;color:var(--muted);letter-spacing:-0.01em;margin-bottom:6px;}
+.fn-card textarea{width:100%;min-width:0;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Pretendard',sans-serif;font-size:14px;line-height:1.65;color:var(--ink);background:var(--navy-wash);resize:vertical;outline:none;transition:border-color .12s ease,box-shadow .12s ease;}
+.fn-card textarea::placeholder{color:var(--faint);}
+.fn-card textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(11,31,58,.14);background:#fff;}
+.fn-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;}
+.fn-sum{font-size:13.5px;font-weight:800;color:var(--navy);letter-spacing:-0.01em;}
+.fn-sum:empty{display:none;}
+.fn-list{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:8px;}
+.fn-list:empty{display:none;}
+.fn-item{border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff;}
+.fn-item.ok{border-color:var(--ok-line);background:#FBFFFC;}
+.fn-item.bad{border-color:var(--red-line);background:#FFFCFC;}
+.fn-file{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Pretendard',sans-serif;font-size:13.8px;font-weight:700;color:var(--ink);overflow-wrap:anywhere;line-height:1.45;}
+.fn-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;}
+.bd{display:inline-flex;align-items:center;font-size:11.8px;font-weight:700;padding:4px 8px;border-radius:999px;letter-spacing:-0.01em;line-height:1.2;border:1.5px solid transparent;white-space:nowrap;}
+.bd.on{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-line);}
+.bd.off{background:var(--hi-bg);color:var(--hi);border-color:var(--hi-line);}
+.bd.na{background:var(--soft);color:var(--muted2);border-color:var(--line);}
+.fn-issues{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:3px;}
+.fn-issues li{font-size:13.2px;line-height:1.5;color:var(--ink2);font-weight:600;letter-spacing:-0.015em;padding-left:11px;position:relative;}
+.fn-issues li:before{content:"";position:absolute;left:1px;top:8px;width:4px;height:4px;border-radius:50%;background:var(--red);}
+.fn-pass{font-size:13.2px;line-height:1.5;color:var(--ok);font-weight:700;letter-spacing:-0.015em;margin-top:7px;}
+.fn-sug{margin-top:8px;font-size:12.5px;color:var(--muted2);font-weight:500;letter-spacing:-0.01em;overflow-wrap:anywhere;}
+.fn-sug b{color:var(--muted);font-weight:700;}
+.fn-sug code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Pretendard',sans-serif;font-size:12.5px;font-weight:700;color:var(--navy);background:var(--navy-soft);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere;}
+.out-note{margin-top:11px;font-size:12.5px;color:var(--muted2);font-weight:500;line-height:1.55;letter-spacing:-0.01em;}
+.out-note b{font-weight:700;color:var(--muted);}
+
+/* ---------- refs ---------- */
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.ref{border:1.5px solid var(--line);border-radius:var(--r-md);padding:17px 18px 15px;background:#fff;}
+.ref h3{font-size:16px;font-weight:800;letter-spacing:-0.025em;display:flex;align-items:center;gap:9px;line-height:1.3;}
+.ref h3 .dot{display:inline-flex;width:26px;height:26px;border-radius:8px;background:var(--navy);color:#fff;font-size:13.5px;font-weight:800;align-items:center;justify-content:center;flex:none;}
+.ref p{margin-top:8px;font-size:14px;line-height:1.6;color:var(--muted);font-weight:500;letter-spacing:-0.02em;}
+.ref p b{color:var(--ink);font-weight:700;}
+.ref p + p{margin-top:6px;}
+.ref a{color:var(--red);font-weight:700;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;}
+.ref ul{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:5px;}
+.ref ul li{font-size:14px;line-height:1.5;color:var(--muted);font-weight:500;letter-spacing:-0.02em;padding-left:11px;position:relative;}
+.ref ul li:before{content:"";position:absolute;left:1px;top:8px;width:4px;height:4px;border-radius:50%;background:var(--red);}
+
+/* ---------- apply bar ---------- */
+.apply-bar{margin-top:16px;background:var(--navy-wash);border:1.5px solid var(--navy-line);border-radius:var(--r-md);padding:18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;}
+.apply-bar .txt{flex:1 1 240px;font-size:15px;font-weight:700;letter-spacing:-0.02em;line-height:1.45;color:var(--ink2);min-width:0;}
+.apply-bar .txt span{display:block;font-weight:500;font-size:13.5px;color:var(--muted2);margin-top:2px;}
+.apply-bar .btns{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 auto;min-width:0;}
+.apply-bar .btn{flex:1 1 auto;}
+
+/* ---------- legal ---------- */
+.legal{margin-top:30px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;}
+.legal .lt{font-size:13.5px;font-weight:800;color:var(--muted);margin-bottom:5px;letter-spacing:-0.01em;}
+.legal p{font-size:13px;line-height:1.6;color:var(--muted2);letter-spacing:-0.01em;font-weight:500;}
+.legal p + p{margin-top:6px;}
+.legal b{font-weight:700;color:var(--muted);}
+
+/* ---------- footer ---------- */
+footer{margin-top:26px;border-top:1px solid var(--line);padding:24px 0 40px;}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;}
+.foot-brand{display:flex;align-items:center;gap:10px;}
+.foot-brand .mark{display:inline-flex;width:28px;height:28px;border-radius:9px;background:var(--navy);align-items:center;justify-content:center;flex:none;}
+.foot-brand .t{font-size:15.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink2);}
+.foot-brand .t span{color:var(--muted2);font-weight:500;}
+.foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:14px;}
+.foot-links a{font-size:15px;font-weight:700;color:var(--navy);letter-spacing:-0.02em;}
+.foot-links a.mail{color:var(--red);}
+.foot-src{margin-top:14px;font-size:12.5px;color:var(--faint);line-height:1.6;font-weight:500;}
+.foot-src .nw{white-space:nowrap;}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .gen{grid-template-columns:1fr;grid-template-areas:"tabs" "chk" "res";}
+  .res-col{position:static;}
+  .refs{grid-template-columns:1fr;}
+}
+@media (max-width:600px){
+  :root{--pad:16px;}
+  .topbar .wrap{height:56px;}
+  .brand .mark{width:29px;height:29px;border-radius:9px;}
+  .brand .ko{font-size:18px;}
+  .btn-sm{padding:9px 12px;font-size:13px;}
+  .topbar .cta-group .btn-ghost{display:none;}
+  .hero{padding:28px 0 14px;}
+  h1{margin-top:14px;}
+  .sec{padding:24px 0 0;}
+  .tab{padding:10px 12px;font-size:13.5px;}
+  .cat-info{padding:11px 12px;}
+  .chk-item{flex-direction:column;gap:9px;padding:11px 12px;}
+  .chk-t{font-size:14px;}
+  .chk-opts{width:100%;}
+  .seg{flex:1 1 0;min-width:0;}
+  .seg span{width:100%;min-width:0;padding:9px 4px;font-size:13px;}
+  .result{padding:14px;}
+  .res-title{font-size:15.5px;}
+  .fn-card{padding:13px;}
+  .fn-bar .btn{flex:1 1 auto;}
+  .apply-bar{padding:14px;}
+  .apply-bar .btn{flex:1 1 100%;}
+  .foot-row{flex-direction:column;align-items:flex-start;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{transition:none !important;}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="국가R&amp;D 연구비 점검 홈">
+      <span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3.5h6l4 4V20a1.2 1.2 0 0 1-1.2 1.2H8A1.2 1.2 0 0 1 6.8 20V4.7A1.2 1.2 0 0 1 8 3.5z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M10.2 13.6l1.8 1.8 3.3-3.7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="ko">국가R&amp;D 연구비점검</span>
+    </a>
+    <div class="cta-group">
+      <a class="btn btn-ghost btn-sm" href="../#check">5문항 셀프체크</a>
+      <a class="btn btn-navy btn-sm" href="mailto:big140730@gmail.com?subject=%5B%EA%B5%AD%EA%B0%80R%26D%5D%201%ED%9A%8C%20%EC%A7%84%EB%8B%A8%C2%B7%EB%AC%B8%EC%9D%98">1회 진단·문의</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <span class="pill">브라우저 전용 · 입력 내용 서버 전송 없음</span>
+      <h1>국가 R&amp;D 연구비,<br><span class="red">비목별 증빙</span>을 집행 전에 점검</h1>
+      <p class="sub"><b>5개 비목 · 40개 체크 항목</b>에 예 / 아니오 / 해당없음으로 답하면 <b>누락 건수와 위험도</b>를 바로 계산합니다</p>
+      <p class="hero-note">로그인·회원가입 없음 · 체크 상태와 파일명은 이 브라우저 밖으로 나가지 않습니다 · 자체 참고용 사전 체크리스트이며 회계감사·세무신고·공식 위탁정산 인증 대행·법률 자문이 아닙니다.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="check">
+    <div class="wrap">
+      <div class="sec-head"><h2>비목별 증빙 체크·사전 점검기</h2><span class="tag">인건비 · 회의비 · 출장비 · 재료비/연구활동비 · 외주용역/위탁</span></div>
+      <p class="sec-lead">비목 탭을 고르고 각 항목에 답하세요. <b>예</b> = 증빙 있음, <b>아니오</b> = 누락, <b>해당없음</b> = 이 과제에 해당 없음. 아니오로 답한 항목이 <b>누락 건수</b>에 더해지고 위험도가 바로 바뀝니다.</p>
+
+      <div class="gen" id="genBox">
+        <div class="tabs" role="tablist" aria-label="비목 선택">
+          <button class="tab" type="button" role="tab" id="tab-labor" aria-selected="true" aria-controls="panel-check" data-cat="labor">인건비</button>
+          <button class="tab" type="button" role="tab" id="tab-meeting" aria-selected="false" aria-controls="panel-check" data-cat="meeting" tabindex="-1">회의비</button>
+          <button class="tab" type="button" role="tab" id="tab-travel" aria-selected="false" aria-controls="panel-check" data-cat="travel" tabindex="-1">출장비</button>
+          <button class="tab" type="button" role="tab" id="tab-material" aria-selected="false" aria-controls="panel-check" data-cat="material" tabindex="-1">재료비·연구활동비</button>
+          <button class="tab" type="button" role="tab" id="tab-outsource" aria-selected="false" aria-controls="panel-check" data-cat="outsource" tabindex="-1">외주용역·위탁</button>
+        </div>
+
+        <div class="chk-col" id="panel-check" role="tabpanel" aria-labelledby="tab-labor">
+          <div class="cat-info">
+            <div class="cat-desc" id="catDesc"></div>
+            <span class="cat-live g-none" id="catLive">누락 0 · 미점검 8 · 점검 전</span>
+          </div>
+          <div class="chk-list" id="chkList"></div>
+        </div>
+
+        <div class="res-col">
+          <div class="result" id="result" data-grade="none" aria-live="polite">
+            <div class="res-top">
+              <span class="grade g-none" id="gradeBadge">점검 전</span>
+              <div class="res-title" id="resTitle">항목에 답하면 위험도를 계산합니다.</div>
+            </div>
+            <div class="res-counts" aria-hidden="false">
+              <div class="cnt"><span class="cn" id="cntMiss">0</span><span class="cl">누락</span></div>
+              <div class="cnt"><span class="cn" id="cntPend">8</span><span class="cl">미점검</span></div>
+              <div class="cnt"><span class="cn" id="cntAns">0/8</span><span class="cl">응답</span></div>
+            </div>
+            <p class="res-action" id="resAction">이 비목의 항목에 예 / 아니오 / 해당없음을 선택하면 누락 건수와 위험도(낮음·보통·주의)를 바로 보여 드립니다.</p>
+            <ul class="res-items" id="resItems" hidden></ul>
+            <div class="res-cta">
+              <button class="btn btn-navy" type="button" id="copyBtn">점검 결과 요약 복사</button>
+              <button class="btn btn-ghost" type="button" id="resetBtn">이 비목 초기화</button>
+            </div>
+            <span class="copy-state" id="copyState" role="status" aria-live="polite"></span>
+            <p class="res-note"><b>자체 참고용 사전 체크리스트입니다.</b> 회계감사·세무신고·공식 위탁정산 인증 대행·법률 자문이 아닙니다. 최종 인정 여부는 발주기관·전문기관의 정산 기준에 따릅니다.</p>
+          </div>
+
+          <div class="overall">
+            <div class="ov-head"><b>전체 비목 현황</b><span class="grade g-none" id="overallBadge">점검 전</span></div>
+            <div class="ov-list" id="ovList"></div>
+            <label class="save-toggle" for="saveLocal"><input type="checkbox" id="saveLocal"><span>이 브라우저에만 점검 상태 저장(localStorage) — 끄면 아무것도 저장하지 않습니다</span></label>
+            <span class="save-note" id="saveNote"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="files">
+    <div class="wrap">
+      <div class="sec-head"><h2>예시 파일명 점검</h2><span class="tag">날짜 · 비목 · 업체명 · 확장자 규칙 점검</span></div>
+      <p class="sec-lead">증빙 파일 이름을 한 줄에 하나씩 붙여넣으면 <b>날짜·비목·업체명·확장자</b>가 들어 있는지 규칙으로만 확인해 보완할 점을 안내합니다. 파일 자체는 업로드하지 않습니다.</p>
+      <div class="fn-card">
+        <label class="fn-label" for="fnInput">증빙 파일명 (한 줄에 하나)</label>
+        <textarea id="fnInput" rows="4" spellcheck="false" placeholder="예)&#10;20270112_회의비_한빛식당_영수증.pdf&#10;20270115_출장비_복명서_부산.pdf&#10;인건비_급여대장_202701.xlsx"></textarea>
+        <div class="fn-bar">
+          <button class="btn btn-navy btn-sm" type="button" id="fnRun">파일명 점검</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="fnSample">예시 파일명 채우기</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="fnClear">지우기</button>
+          <span class="fn-sum" id="fnSummary" role="status" aria-live="polite"></span>
+        </div>
+        <ul class="fn-list" id="fnResults"></ul>
+        <p class="out-note"><b>규칙 기반 참고 안내입니다.</b> 실제 증빙의 적정성·인정 여부를 판단하지 않으며, 파일명 규칙은 기관·사업 지침에 따라 달라질 수 있습니다. 입력한 파일명은 서버로 전송·저장되지 않습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="boundary">
+    <div class="wrap">
+      <div class="sec-head"><h2>이 도구의 범위와 법적 경계</h2><span class="tag">사전 점검 vs 공식 위탁정산</span></div>
+      <div class="refs">
+        <div class="ref">
+          <h3><span class="dot">1</span>무엇을 하는 도구인가</h3>
+          <p>인건비·회의비·출장비·재료비/연구활동비·외주용역/위탁 <b>5개 비목의 필수 증빙 체크리스트</b>를 브라우저 안에서 점검해, 누락 항목과 위험도를 정리해 주는 <b>자체 참고용 사전 체크리스트</b>입니다.</p>
+          <p>체크 상태·파일명은 서버로 전송·저장되지 않으며, 저장은 이용자가 켤 때만 이 브라우저의 localStorage에 남습니다.</p>
+        </div>
+        <div class="ref">
+          <h3><span class="dot">2</span>위탁정산과 다른 점</h3>
+          <p>위탁정산은 과제가 끝난 뒤 <b>발주기관이 지정한 회계법인 등 적격 기관</b>이 집행 실적을 정산·확인하는 절차입니다. 이 도구는 그 전에 스스로 누락 증빙을 찾는 <b>집행 전·중 사전 점검</b>입니다.</p>
+        </div>
+        <div class="ref">
+          <h3><span class="dot">3</span>법적 경계</h3>
+          <p><b>공식 위탁정산 인증 대행·법률 자문이 아닙니다.</b> 최종 인정 여부는 발주기관·전문기관의 정산 기준과 협약에 따르며, 이 도구는 인정 여부를 확정하거나 결과를 약속하지 않습니다.</p>
+          <p>국가연구개발혁신법 일부개정(법률 제21913호, 2027-03-16 시행)과 공개된 지적사례를 참고해 항목을 구성했습니다.</p>
+        </div>
+        <div class="ref">
+          <h3><span class="dot">4</span>이어서 쓰는 도구</h3>
+          <ul>
+            <li><a href="../#check">무료 5문항 셀프체크</a> — 과제 전체 위험 신호 확인</li>
+            <li><a href="../memo/">내부 보고·품의 메일 30초 생성기</a> — 보고 문안 초안</li>
+            <li><a href="../assets/2027_rnd_disallowance_checklist.pdf" target="_blank" rel="noopener">1장 요약 PDF</a> — 임원 보고·공유용 체크리스트</li>
+            <li><a href="mailto:big140730@gmail.com">big140730@gmail.com</a> — 1회 진단·문의</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="apply-bar">
+        <div class="txt">요약을 복사해 연구관리팀·회계 담당자에게 그대로 보내세요.<span>비목별 점검 → 5문항 셀프체크 → 내부 보고 메일 → 1회 진단·문의</span></div>
+        <div class="btns">
+          <a class="btn btn-navy" href="../#check">무료 5문항 셀프체크 →</a>
+          <a class="btn btn-ghost" href="../memo/">내부 보고·품의 메일 →</a>
+          <a class="btn btn-ghost" href="../assets/2027_rnd_disallowance_checklist.pdf" target="_blank" rel="noopener">1장 요약 PDF →</a>
+          <a class="btn btn-ghost" href="mailto:big140730@gmail.com?subject=%5B%EA%B5%AD%EA%B0%80R%26D%5D%201%ED%9A%8C%20%EC%A7%84%EB%8B%A8%C2%B7%EB%AC%B8%EC%9D%98">1회 진단·문의 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="legal">
+      <div class="lt">법적 경계 안내</div>
+      <p>이 페이지는 <b>자체 참고용 사전 체크리스트</b>이며 회계감사·세무신고·공식 위탁정산 인증 대행·법률 자문이 아닙니다. 최종 집행 판단과 책임은 연구개발기관에 있습니다.</p>
+      <p>체크 결과와 파일명 점검 결과는 입력한 내용을 규칙으로 정리한 참고 자료이며, 연구비 인정 여부를 확정하지 않습니다. 위탁정산 및 정산 인증은 발주기관이 지정한 회계법인 등 적격 기관의 권한입니다.</p>
+      <p>입력값·체크 상태는 서버로 전송·저장되지 않습니다. localStorage 저장을 직접 켠 경우에만 이 브라우저에 남으며, 끄거나 초기화하면 삭제됩니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div class="foot-brand">
+        <span class="mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3.5h6l4 4V20a1.2 1.2 0 0 1-1.2 1.2H8A1.2 1.2 0 0 1 6.8 20V4.7A1.2 1.2 0 0 1 8 3.5z" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M10.2 13.6l1.8 1.8 3.3-3.7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="t">국가R&amp;D 연구비 점검 <span>· 컴퍼니(jun) 김민준</span></span>
+      </div>
+      <div class="foot-links">
+        <a href="../">서비스 상세 →</a>
+        <a href="../memo/">내부 보고 메일 →</a>
+        <a class="mail" href="mailto:big140730@gmail.com">big140730@gmail.com</a>
+      </div>
+    </div>
+    <p class="foot-src">참고: 국가연구개발혁신법 일부개정(법률 제21913호, <span class="nw">2026-09-15 공포</span>, <span class="nw">2027-03-16 시행</span>) · 한국연구재단 상세정산 주요 지적사례(공개자료)<br>© 2026 컴퍼니(jun) · 김민준</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var CATS = [
+    {
+      id:'labor', name:'인건비',
+      desc:'참여연구원 인건비는 참여율·근로관계·실제 지급을 함께 봅니다. 참여연구원이 아닌 직원 급여, 급여대장과 참여율 불일치, 변경통보 누락이 반복 지적됩니다.',
+      items:[
+        '근로계약서 또는 참여연구원 등록 자료 — 과제 기간과 근로(참여) 기간이 맞습니다.',
+        '참여연구원 명부 — 이름·참여기간·참여율이 적혀 있습니다.',
+        '참여율 산정 근거 — 출근부·근태기록·연구노트로 참여율을 확인할 수 있습니다.',
+        '급여대장·급여명세서 — 과제별 인건비 배분 금액이 급여대장과 일치합니다.',
+        '이체 확인증 — 참여연구원 본인 계좌로 이체된 내역이 있습니다.',
+        '참여기간·참여율 변경통보 — 변경 시 협약변경 승인이나 변경통보 이력이 있습니다.',
+        '참여연구원 자격·참여율 합산 — 다른 과제와 합산한 참여율이 기관 기준 안입니다.',
+        '4대보험·퇴직급여 등 부담금 배분 근거 — 과제별 배분 비율과 금액 산정 내역이 있습니다.'
+      ]
+    },
+    {
+      id:'meeting', name:'회의비',
+      desc:'외부 참석자 없는 내부 직원 회의 식비, 회의록·참석자 서명부·품의서 누락, 심야·주류 집행이 반복 지적됩니다.',
+      items:[
+        '회의록 — 일시·장소·안건·논의 내용·결론이 적혀 있습니다.',
+        '참석자 서명부 — 성명·소속·서명이 있고 내부·외부 참석자가 구분됩니다.',
+        '외부 참석자 확인 자료 — 소속과 참석 사유를 확인할 수 있습니다(내부 직원만의 회의 식비는 불인정 위험).',
+        '지출결의서 — 회의 목적·참석 인원·과제 연관성이 적혀 있습니다.',
+        '영수증·카드전표 — 거래 일시·업체명·금액이 회의 일시·인원과 맞습니다.',
+        '회의비 단가·한도 준수 — 기관 기준(1인당 단가 등) 안에서 집행했습니다.',
+        '주류·유흥·심야 지출 없음 — 주류·유흥성 지출이나 23시 이후 집행이 아닙니다.',
+        '세금계산서·현금영수증 — 카드전표 외에 거래처 발행 증빙을 받았습니다.'
+      ]
+    },
+    {
+      id:'travel', name:'출장비',
+      desc:'출장 결과보고서(복명서) 누락, 미참여연구원 여비, 자체 여비기준 위반, 일정 변경 후 미정산이 반복 지적됩니다.',
+      items:[
+        '출장명령서 — 출장자·기간·목적지·용무가 사전에 결재됐습니다.',
+        '출장 결과보고서(복명서) — 수행 업무와 결과가 적혀 있습니다.',
+        '출장자 자격 — 해당 과제 참여연구원이거나 참여연구원과 동행했습니다.',
+        '교통비 영수증 — 승차권·운임 영수증의 일시·구간이 출장 일정과 맞습니다.',
+        '숙박비 영수증 — 숙박 일정·인원이 출장 기간과 맞습니다.',
+        '여비 상한 준수 — 기관 여비 기준(숙박비·일비·식비) 안에서 집행했습니다.',
+        '변경·취소 정산 — 일정 변경·취소 시 환불·정산 내역이 있습니다.',
+        '현지 교통·부대비용 영수증 — 택시·주차 등 이용 사유와 영수증이 있습니다.'
+      ]
+    },
+    {
+      id:'material', name:'재료비·연구활동비',
+      desc:'결의 제목과 실제 구매 불일치, 검수조서·사진 누락, 비교견적 누락, 과제와 무관한 구매, 연구활동비 사용 범위 초과가 반복 지적됩니다.',
+      items:[
+        '구매 품의·지출결의 — 구매 사유와 과제 연관성이 적혀 있습니다.',
+        '비교견적서 — 기관 기준에 따라 2곳 이상 견적을 받았거나 수의계약 사유가 있습니다.',
+        '계약서·발주서 — 품목·수량·금액·납기가 적혀 있습니다.',
+        '세금계산서·거래명세서 — 품목·수량·금액이 일치합니다.',
+        '검수조서 — 검수자·검수일·수량·상태가 적혀 있습니다.',
+        '물품 사진·물품관리대장 — 사진과 자산·물품 등록 내역이 있습니다.',
+        '연구 관련성 메모 — 이 지출이 과제 목표와 어떻게 연결되는지 적혀 있습니다.',
+        '연구활동비 사용 범위 — 지침이 허용하는 항목·한도 안에서 집행했습니다.'
+      ]
+    },
+    {
+      id:'outsource', name:'외주용역·위탁',
+      desc:'계약서·과업내용서·검수조서·산출물 누락, 사전 승인 없는 발주, 과제와 무관한 용역이 반복 지적됩니다.',
+      items:[
+        '계약서 — 과업 범위·기간·금액·산출물·지급 조건이 적혀 있습니다.',
+        '과업내용서(계획서) — 수행 내용과 산출물 기준이 구체적입니다.',
+        '사전 승인 — 위탁연구·외주 발주에 필요한 협약변경·발주 승인을 사전에 받았습니다.',
+        '비교견적·계약심의 — 견적 비교·심의 내역이나 수의계약 사유가 있습니다.',
+        '세금계산서·이체 확인증 — 계약 금액과 지급 내역이 일치합니다.',
+        '산출물 — 보고서·시험성적서·데이터 등 계약에 적은 산출물을 받았습니다.',
+        '검수조서·완료보고서 — 검수 결과와 완료 확인이 문서로 남아 있습니다.',
+        '과제 연관성·수행기관 적격 — 용역 내용이 과제 범위 안이고 수행기관이 지침상 제한에 걸리지 않습니다.'
+      ]
+    }
+  ];
+
+  var LEVEL = {
+    none:{t:'점검 전', cls:'g-none'},
+    low:{t:'낮음', cls:'g-low'},
+    mid:{t:'보통', cls:'g-mid'},
+    high:{t:'주의', cls:'g-high'}
+  };
+  var STORE_KEY = 'rnd_evidence_check_v1';
+  var state = {};
+  var cur = CATS[0].id;
+
+  CATS.forEach(function(c){
+    c.items = c.items.map(function(t, i){ return {id:c.id + '_' + (i+1), t:t}; });
+    c.items.forEach(function(it){ state[it.id] = ''; });
+  });
+
+  function $(id){ return document.getElementById(id); }
+  function cntStr(n){ return n > 0 ? n + '건' : '없음'; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }); }
+  function catById(id){ for(var i=0;i<CATS.length;i++){ if(CATS[i].id === id) return CATS[i]; } return null; }
+
+  var chkList = $('chkList'), catDesc = $('catDesc'), catLive = $('catLive'),
+      gradeBadge = $('gradeBadge'), resTitle = $('resTitle'), resAction = $('resAction'),
+      resItems = $('resItems'), cntMiss = $('cntMiss'), cntPend = $('cntPend'), cntAns = $('cntAns'),
+      ovList = $('ovList'), overallBadge = $('overallBadge'), resultBox = $('result'),
+      copyBtn = $('copyBtn'), copyState = $('copyState'), resetBtn = $('resetBtn'),
+      saveLocal = $('saveLocal'), saveNote = $('saveNote'),
+      tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+
+  function stats(c){
+    var miss = [], pend = [], yes = 0, na = 0;
+    c.items.forEach(function(it){
+      var v = state[it.id];
+      if(v === 'no') miss.push(it);
+      else if(v === 'yes') yes++;
+      else if(v === 'na') na++;
+      else pend.push(it);
+    });
+    var ans = c.items.length - pend.length;
+    var level = 'none';
+    if(ans > 0){
+      if(miss.length >= 3) level = 'high';
+      else if(miss.length >= 1) level = 'mid';
+      else if(pend.length > 0) level = 'mid';
+      else level = 'low';
+    }
+    return {miss:miss, pend:pend, yes:yes, na:na, ans:ans, total:c.items.length, level:level};
+  }
+
+  function overall(){
+    var miss = 0, pend = 0, ans = 0, total = 0;
+    CATS.forEach(function(c){
+      var s = stats(c);
+      miss += s.miss.length; pend += s.pend.length; ans += s.ans; total += s.total;
+    });
+    var level = 'none';
+    if(ans > 0){
+      if(miss >= 3) level = 'high';
+      else if(miss >= 1) level = 'mid';
+      else if(pend > 0) level = 'mid';
+      else level = 'low';
+    }
+    return {miss:miss, pend:pend, ans:ans, total:total, level:level};
+  }
+
+  function renderTabs(){
+    tabs.forEach(function(b){
+      var on = b.getAttribute('data-cat') === cur;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.setAttribute('tabindex', on ? '0' : '-1');
+    });
+    var panel = $('panel-check');
+    if(panel) panel.setAttribute('aria-labelledby', 'tab-' + cur);
+  }
+
+  function renderChecklist(){
+    var c = catById(cur);
+    catDesc.textContent = c.desc;
+    var html = '';
+    c.items.forEach(function(it, i){
+      var v = state[it.id] || '';
+      function seg(val, label, cls){
+        return '<label class="seg ' + cls + '"><input type="radio" name="' + it.id + '" value="' + val + '" data-item="' + it.id + '"' + (v === val ? ' checked' : '') + '><span>' + label + '</span></label>';
+      }
+      html += '<div class="chk-item' + (v ? ' sel-' + v : '') + '" data-item="' + it.id + '">' +
+        '<div class="chk-t"><span class="num">' + (i+1) + '</span><span class="chk-txt">' + esc(it.t) + '</span></div>' +
+        '<div class="chk-opts" role="radiogroup" aria-label="' + esc(c.name) + ' ' + (i+1) + '번 항목">' +
+          seg('yes', '예', 'seg-yes') + seg('no', '아니오', 'seg-no') + seg('na', '해당없음', 'seg-na') +
+        '</div></div>';
+    });
+    chkList.innerHTML = html;
+  }
+
+  function render(){
+    var c = catById(cur), s = stats(c), L = LEVEL[s.level];
+
+    catLive.className = 'cat-live ' + L.cls;
+    catLive.textContent = '누락 ' + s.miss.length + ' · 미점검 ' + s.pend.length + ' · ' + L.t;
+
+    resultBox.setAttribute('data-grade', s.level);
+    gradeBadge.className = 'grade ' + L.cls;
+    gradeBadge.textContent = L.t;
+    resTitle.textContent = c.name + ' — 누락 ' + cntStr(s.miss.length) + ' · 미점검 ' + cntStr(s.pend.length);
+    cntMiss.textContent = s.miss.length;
+    cntPend.textContent = s.pend.length;
+    cntAns.textContent = s.ans + '/' + s.total;
+
+    var itemsH = '';
+    if(s.ans === 0){
+      resAction.innerHTML = '이 비목의 항목에 예 / 아니오 / 해당없음을 선택하면 누락 건수와 위험도(낮음·보통·주의)를 바로 보여 드립니다.';
+    } else if(s.level === 'high'){
+      resAction.innerHTML = '누락 <b>' + s.miss.length + '건</b> — 위탁정산 전에 증빙을 먼저 보완하세요. 아래 누락 항목부터 순서대로 채우면 됩니다.' + (s.pend.length ? ' 미점검 <b>' + s.pend.length + '건</b>도 확인하세요.' : '');
+    } else if(s.level === 'mid'){
+      if(s.miss.length > 0){
+        resAction.innerHTML = '누락 <b>' + s.miss.length + '건</b> — 집행 전에 보완하고, 남은 미점검 항목까지 확인하면 위험도를 확정할 수 있습니다.' + (s.pend.length ? ' (미점검 ' + s.pend.length + '건)' : '');
+      } else {
+        resAction.innerHTML = '미점검 <b>' + s.pend.length + '건</b> — 남은 항목에 답해야 위험도를 확정할 수 있습니다. 누락은 아직 없습니다.';
+      }
+    } else {
+      resAction.innerHTML = '누락 <b>없음</b> — 이 비목의 체크 항목을 모두 충족했습니다. 실제 증빙 파일과 이름·금액·일시를 대조해 최종 확인하세요.';
+    }
+
+    if(s.ans > 0 && s.miss.length > 0){
+      s.miss.forEach(function(it){
+        itemsH += '<li><span class="lv hi">누락</span><span><b>' + esc(it.t) + '</b></span></li>';
+      });
+    } else if(s.ans > 0 && s.pend.length > 0){
+      s.pend.forEach(function(it){
+        itemsH += '<li><span class="lv info">미점검</span><span>' + esc(it.t) + '</span></li>';
+      });
+    }
+    if(itemsH){ resItems.innerHTML = itemsH; resItems.hidden = false; }
+    else { resItems.innerHTML = ''; resItems.hidden = true; }
+
+    var o = overall(), OL = LEVEL[o.level];
+    overallBadge.className = 'grade ' + OL.cls;
+    overallBadge.textContent = OL.t + (o.ans > 0 ? ' · 누락 ' + o.miss : '');
+
+    ovList.innerHTML = CATS.map(function(cc){
+      var ss = stats(cc), ll = LEVEL[ss.level];
+      return '<button type="button" class="ov' + (cc.id === cur ? ' on' : '') + '" data-cat="' + cc.id + '">' +
+        '<span class="ov-n">' + esc(cc.name) + '</span>' +
+        '<span class="ov-s"><em class="grade ' + ll.cls + '">' + ll.t + '</em> 누락 ' + ss.miss.length + ' · 미점검 ' + ss.pend.length + '</span></button>';
+    }).join('');
+  }
+
+  function selectCat(id){
+    if(!catById(id)) return;
+    cur = id;
+    renderTabs();
+    renderChecklist();
+    render();
+  }
+
+  tabs.forEach(function(b){
+    b.addEventListener('click', function(){ selectCat(b.getAttribute('data-cat')); });
+    b.addEventListener('keydown', function(e){
+      var idx = tabs.indexOf(b), n = tabs.length, ni = -1;
+      if(e.key === 'ArrowRight') ni = (idx + 1) % n;
+      else if(e.key === 'ArrowLeft') ni = (idx - 1 + n) % n;
+      else if(e.key === 'Home') ni = 0;
+      else if(e.key === 'End') ni = n - 1;
+      if(ni >= 0){ e.preventDefault(); tabs[ni].focus(); selectCat(tabs[ni].getAttribute('data-cat')); }
+    });
+  });
+
+  chkList.addEventListener('change', function(e){
+    var t = e.target;
+    if(!t || t.type !== 'radio' || !t.name) return;
+    if(!(t.name in state)) return;
+    state[t.name] = t.value;
+    var row = t.closest ? t.closest('.chk-item') : null;
+    if(row){ row.classList.remove('sel-yes','sel-no','sel-na'); row.classList.add('sel-' + t.value); }
+    render();
+    saveState();
+  });
+
+  ovList.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.ov') : null;
+    if(b) selectCat(b.getAttribute('data-cat'));
+  });
+
+  resetBtn.addEventListener('click', function(){
+    var c = catById(cur);
+    c.items.forEach(function(it){ state[it.id] = ''; });
+    renderChecklist();
+    render();
+    copyState.textContent = '';
+    saveState();
+  });
+
+  /* ---------- localStorage (opt-in) ---------- */
+  function saveState(){
+    var note = '';
+    try{
+      if(saveLocal.checked){
+        localStorage.setItem(STORE_KEY, JSON.stringify({s:state, cat:cur}));
+        note = '이 브라우저에만 저장했습니다. 끄면 바로 삭제됩니다.';
+      } else {
+        localStorage.removeItem(STORE_KEY);
+      }
+    }catch(err){ note = ''; }
+    saveNote.textContent = note;
+  }
+  saveLocal.addEventListener('change', saveState);
+
+  function restoreState(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      if(!raw) return;
+      var d = JSON.parse(raw);
+      if(d && d.s){
+        Object.keys(state).forEach(function(k){
+          var v = d.s[k];
+          if(v === 'yes' || v === 'no' || v === 'na') state[k] = v;
+        });
+        if(d.cat && catById(d.cat)) cur = d.cat;
+        saveLocal.checked = true;
+      }
+    }catch(err){}
+  }
+
+  /* ---------- summary text & copy ---------- */
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function fmtNow(){
+    try{
+      var parts = new Intl.DateTimeFormat('ko-KR', {timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false}).formatToParts(new Date());
+      var o = {};
+      parts.forEach(function(p){ o[p.type] = p.value; });
+      return o.year + '-' + o.month + '-' + o.day + ' ' + o.hour + ':' + o.minute + ' KST';
+    }catch(err){
+      var d = new Date();
+      return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    }
+  }
+
+  function buildSummary(){
+    var lines = [];
+    lines.push('[국가 R&D 연구비 비목별 증빙 사전 점검 요약]');
+    lines.push('점검일시: ' + fmtNow());
+    var o = overall();
+    lines.push('종합 위험도: ' + LEVEL[o.level].t + ' (누락 ' + cntStr(o.miss) + ' · 미점검 ' + cntStr(o.pend) + ' · 응답 ' + o.ans + '/' + o.total + ')');
+    lines.push('');
+    CATS.forEach(function(c){
+      var s = stats(c);
+      lines.push('■ ' + c.name + ' — ' + LEVEL[s.level].t + ' · 누락 ' + cntStr(s.miss.length) + ' / 미점검 ' + cntStr(s.pend.length) + ' (응답 ' + s.ans + '/' + s.total + ')');
+      s.miss.forEach(function(it){ lines.push('  - 누락: ' + it.t); });
+      if(s.miss.length === 0 && s.ans > 0 && s.pend.length > 0){
+        lines.push('  - 미점검: ' + s.pend.map(function(it){ return it.t.split(' — ')[0]; }).join(', '));
+      }
+    });
+    var recs = parseAll($('fnInput').value);
+    if(recs.length){
+      var bad = recs.filter(function(r){ return r.issues.length > 0; }).length;
+      lines.push('');
+      lines.push('■ 예시 파일명 점검: ' + recs.length + '건 중 보완 필요 ' + (bad ? bad + '건' : '없음'));
+      recs.forEach(function(r){
+        lines.push('  - ' + r.name + ' → ' + (r.issues.length ? r.issues.join(' / ') : '규칙 통과'));
+      });
+    }
+    lines.push('');
+    lines.push('※ 자체 참고용 사전 체크리스트이며 회계감사·세무신고·공식 위탁정산 인증 대행·법률 자문이 아닙니다.');
+    lines.push('※ 입력·체크 내용은 브라우저에서만 처리되며 서버로 전송·저장되지 않습니다.');
+    lines.push('https://big140730.github.io/rnd-check/evidence/');
+    return lines.join('\n');
+  }
+
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try{ ok = document.execCommand('copy'); }catch(err){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, cb){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ cb(true); }, function(){ cb(legacyCopy(text)); });
+    } else {
+      cb(legacyCopy(text));
+    }
+  }
+
+  copyBtn.addEventListener('click', function(){
+    var text = buildSummary();
+    copyState.textContent = '';
+    copyText(text, function(ok){
+      copyState.className = 'copy-state' + (ok ? '' : ' err');
+      copyState.textContent = ok ? '점검 결과 요약을 복사했습니다 — 연구관리팀·회계 담당자에게 붙여넣어 보내세요.' : '복사에 실패했습니다 — 브라우저에서 직접 선택해 복사해 주세요.';
+    });
+  });
+
+  /* ---------- filename rule check ---------- */
+  var FN_CATS = [
+    {id:'labor', name:'인건비', re:/(인건비|급여|참여연구|인건|노무|4대보험|퇴직)/},
+    {id:'meeting', name:'회의비', re:/(회의비|회의록|회의|간담회|세미나|워크숍)/},
+    {id:'travel', name:'출장비', re:/(출장비|출장|여비|복명|숙박|교통비)/},
+    {id:'material', name:'재료비/연구활동비', re:/(재료비|재료|연구활동비|연구활동|물품|검수|구매|자재|시약|소모품)/},
+    {id:'outsource', name:'외주용역/위탁', re:/(외주|용역|위탁|하도급|과업|계약)/}
+  ];
+  var VENDOR_RE = /(\(주\)|㈜|주식회사|유한회사|상사|마트|약국|병원|의원|식당|카페|호텔|리조트|테크|시스템|전자|문구|상회|오피스|스토어|컴퍼니|식품|제과|베이커리|철물|공업|산업|물산|유통|트레이딩|모터스|운수|택시|항공|여행사|스튜디오|글로벌|코리아|월드|닷컴|플러스|엔지니어링|바이오|솔루션|네트웍스|미디어|커머스|프라자|빌딩|슈퍼|편의점|연구소|학회|협회)/;
+  var DOCS = ['급여대장','급여명세서','근로계약서','회의록','참석자명단','서명부','영수증','카드전표','세금계산서','거래명세서','출장명령서','복명서','결과보고서','숙박영수증','승차권','비교견적서','견적서','계약서','과업내용서','검수조서','물품관리대장','산출물','완료보고서','이체확인증','통장사본','지출결의서','사진','품의서'];
+  var EXT_OK = /^(pdf|jpe?g|png|gif|webp|heic|xlsx?|csv|docx?|hwpx?|pptx?|txt|zip)$/;
+
+  function parseFile(line){
+    var raw = String(line).trim();
+    var path = raw.split(/[\\\/]/).pop();
+    var issues = [];
+    var extM = path.match(/\.([A-Za-z0-9]{1,6})$/);
+    var ext = extM ? extM[1].toLowerCase() : '';
+    var base = extM ? path.slice(0, -(ext.length + 1)) : path;
+
+    var dateOk = false, dateTxt = '', partial = false;
+    var m = base.match(/(20\d{2})[-_.]?(\d{2})[-_.]?(\d{2})/);
+    if(m){
+      var mo = +m[2], dy = +m[3];
+      if(mo >= 1 && mo <= 12 && dy >= 1 && dy <= 31){ dateOk = true; dateTxt = m[1] + m[2] + m[3]; }
+    }
+    if(!dateOk){
+      var m6 = base.match(/(?:^|[^\d])(2[4-9])[-_.]?(\d{2})[-_.]?(\d{2})(?:[^\d]|$)/);
+      if(m6){
+        var mo6 = +m6[2], dy6 = +m6[3];
+        if(mo6 >= 1 && mo6 <= 12 && dy6 >= 1 && dy6 <= 31){ dateOk = true; dateTxt = '20' + m6[1] + m6[2] + m6[3]; }
+      }
+    }
+    if(!dateOk){
+      var mp = base.match(/(20\d{2})[-_.]?(\d{2})(?!\d)/);
+      if(mp && +mp[2] >= 1 && +mp[2] <= 12) partial = true;
+      issues.push(partial ? '날짜(일자) 없음 — 월까지만 있음(예: 20270112)' : '날짜 없음 — YYYYMMDD(예: 20270112)');
+    }
+
+    var cat = null;
+    for(var i = 0; i < FN_CATS.length; i++){ if(FN_CATS[i].re.test(base)){ cat = FN_CATS[i]; break; } }
+    if(!cat) issues.push('비목 없음 — 인건비·회의비·출장비·재료비/연구활동비·외주용역 중 하나를 표시');
+
+    var vendorOk = VENDOR_RE.test(base);
+    var vendorNA = !!(cat && cat.id === 'labor');
+    if(!vendorOk && !vendorNA) issues.push('업체명(거래처 상호) 확인 안 됨 — 예: 한빛식당, (주)한빛테크');
+
+    if(!extM) issues.push('확장자 없음 — pdf·jpg·xlsx 등 파일 형식 표시');
+    else if(!EXT_OK.test(ext)) issues.push('잘 쓰지 않는 확장자(.' + ext + ') — pdf·jpg 등으로 통일 권장');
+
+    var stripped = base.replace(/[\s_\-().]/g, '');
+    if(/^(영수증|증빙|스캔|사진|파일|첨부|document|scan|img|image|photo|kakaotalk|카카오톡|download|\d+)$/i.test(stripped)){
+      issues.push('내용을 알 수 없는 이름 — 비목·거래처·증빙 종류를 함께 적기');
+    }
+
+    var doc = '';
+    for(var d = 0; d < DOCS.length; d++){ if(base.indexOf(DOCS[d]) >= 0){ doc = DOCS[d]; break; } }
+
+    var sugCat = cat ? cat.name.replace('재료비/연구활동비','연구활동비').replace('외주용역/위탁','외주용역') : '회의비';
+    var sugParts = [dateOk ? dateTxt : '20270112', sugCat];
+    if(!vendorNA) sugParts.push(vendorOk ? '거래처명' : '거래처명');
+    sugParts.push(doc || '증빙');
+    var sug = sugParts.join('_') + '.pdf';
+
+    return {name:path, issues:issues, dateOk:dateOk, dateTxt:dateTxt, cat:cat ? cat.name : null, vendorOk:vendorOk, vendorNA:vendorNA, ext:ext, extOk:!!extM && EXT_OK.test(ext), hasExt:!!extM, doc:doc, sug:sug};
+  }
+
+  function parseAll(text){
+    var lines = String(text || '').split(/\r?\n/).map(function(s){ return s.trim(); }).filter(function(s){ return s.length > 0; });
+    return lines.map(parseFile);
+  }
+
+  var fnInput = $('fnInput'), fnResults = $('fnResults'), fnSummary = $('fnSummary'), fnTimer = null;
+
+  function runFn(){
+    var recs = parseAll(fnInput.value);
+    if(recs.length === 0){ fnResults.innerHTML = ''; fnSummary.textContent = ''; return; }
+    var bad = 0;
+    fnResults.innerHTML = recs.map(function(r){
+      var isOk = r.issues.length === 0;
+      if(!isOk) bad++;
+      var badges = '<span class="bd ' + (r.dateOk ? 'on' : 'off') + '">' + (r.dateOk ? '날짜 ✓' : '날짜 없음') + '</span>' +
+        '<span class="bd ' + (r.cat ? 'on' : 'off') + '">' + (r.cat ? '비목 ✓ ' + esc(r.cat) : '비목 없음') + '</span>' +
+        (r.vendorNA ? '<span class="bd na">업체명 · 인건비 제외</span>' : '<span class="bd ' + (r.vendorOk ? 'on' : 'off') + '">' + (r.vendorOk ? '업체명 ✓' : '업체명 확인 안 됨') + '</span>') +
+        '<span class="bd ' + (r.hasExt && r.extOk ? 'on' : 'off') + '">' + (r.hasExt && r.extOk ? '확장자 ✓' : (r.hasExt ? '확장자 확인' : '확장자 없음')) + '</span>';
+      var body = isOk
+        ? '<div class="fn-pass">규칙 통과 — 날짜·비목' + (r.vendorNA ? '' : '·업체명') + '·확장자가 들어 있습니다.</div>'
+        : '<ul class="fn-issues">' + r.issues.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' +
+          '<div class="fn-sug"><b>보완 예시</b> <code>' + esc(r.sug) + '</code></div>';
+      return '<li class="fn-item ' + (isOk ? 'ok' : 'bad') + '"><div class="fn-file">' + esc(r.name) + '</div>' +
+        '<div class="fn-badges">' + badges + '</div>' + body + '</li>';
+    }).join('');
+    fnSummary.textContent = '검사 ' + recs.length + '건 · 통과 ' + (recs.length - bad) + '건 · 보완 필요 ' + (bad ? bad + '건' : '없음');
+  }
+
+  $('fnRun').addEventListener('click', runFn);
+  $('fnClear').addEventListener('click', function(){ fnInput.value = ''; runFn(); fnInput.focus(); });
+  $('fnSample').addEventListener('click', function(){
+    fnInput.value = ['20270112_회의비_한빛식당_영수증.pdf','인건비_급여대장.xlsx','20270115_출장비_복명서_부산.pdf','영수증.pdf','20270120_외주용역_(주)한빛테크_계약서.pdf'].join('\n');
+    runFn();
+  });
+  fnInput.addEventListener('input', function(){
+    clearTimeout(fnTimer);
+    fnTimer = setTimeout(runFn, 250);
+  });
+
+  /* ---------- init ---------- */
+  restoreState();
+  renderTabs();
+  renderChecklist();
+  render();
+  if(saveLocal.checked) saveNote.textContent = '이 브라우저에만 저장했습니다. 끄면 바로 삭제됩니다.';
+})();
+</script>
+</body>
+</html>
