@@ -24,4 +24,16 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://big140730.github.io/rnd-check/privacy.html</loc>
+    <lastmod>2027-01-02T16:30:00+09:00</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://big140730.github.io/rnd-check/terms.html</loc>
+    <lastmod>2027-01-02T16:30:00+09:00</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>
