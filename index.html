@@ -236,6 +236,29 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding:24px 0 40px;}
 .foot-src{margin-top:14px;font-size:12.5px;color:var(--faint);line-height:1.6;font-weight:500;}
 .foot-src .nw{white-space:nowrap;}
 
+/* ---------- free sample CTA · trust bar ---------- */
+.freebar{margin-top:22px;background:linear-gradient(180deg,#F7FAFF 0%,#EAF2FE 100%);border:2px solid var(--blue);border-radius:22px;padding:20px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;box-shadow:0 10px 26px rgba(49,130,246,.12);}
+.freebar .fb-txt{flex:1 1 300px;min-width:0;}
+.freebar .fb-kick{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--blue-dark);letter-spacing:-0.01em;}
+.freebar .fb-title{font-size:clamp(20px,2.5vw,25px);font-weight:800;letter-spacing:-0.035em;line-height:1.25;color:var(--ink);margin-top:5px;}
+.freebar .fb-sub{margin-top:6px;font-size:14.5px;font-weight:500;color:var(--muted);letter-spacing:-0.02em;line-height:1.5;}
+.freebar .fb-sub b{color:var(--ink);font-weight:700;}
+.freebar .fb-btn{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:8px;}
+.freebar .fb-btn .btn{width:100%;padding:17px 18px;font-size:17px;border-radius:16px;white-space:normal;line-height:1.25;text-align:center;}
+.freebar .fb-note{font-size:12.5px;font-weight:600;color:var(--muted2);letter-spacing:-0.01em;line-height:1.55;text-align:center;}
+.freebar .fb-note a{color:var(--blue-dark);font-weight:700;text-decoration:underline;text-underline-offset:2px;}
+.trustbar{margin-top:12px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:5px 8px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:11px 15px;font-size:13.5px;font-weight:600;color:var(--ink2);letter-spacing:-0.02em;line-height:1.5;}
+.trustbar .tb-badge{flex:none;display:inline-flex;align-items:center;background:var(--blue-soft);color:var(--blue-dark);font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;letter-spacing:-0.01em;margin-top:1px;}
+.trustbar .tb-text{flex:1 1 240px;min-width:0;}
+.trustbar b{color:var(--ink);font-weight:800;}
+.trustbar .nw{white-space:nowrap;}
+.price-note a{color:var(--blue-dark);font-weight:700;text-decoration:underline;text-underline-offset:2px;}
+@media (max-width:600px){
+  .freebar{padding:16px;border-radius:18px;gap:12px;}
+  .freebar .fb-txt,.freebar .fb-btn{flex:1 1 100%;}
+  .freebar .fb-btn .btn{font-size:16px;padding:16px 14px;white-space:normal;}
+  .trustbar{font-size:12.5px;padding:10px 12px;gap:4px 7px;}
+}
 /* ---------- responsive ---------- */
 @media (max-width:860px){
   .price{grid-template-columns:1fr;}
@@ -301,7 +324,7 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding:24px 0 40px;}
     </a>
     <div class="cta-group">
       <a class="btn btn-ghost btn-sm" href="assets/rnd_checklist.pdf" target="_blank" rel="noopener">체크리스트 PDF</a>
-      <a class="btn btn-blue btn-sm" href="mailto:big140730@gmail.com?subject=%5B%EA%B5%AD%EA%B0%80R%26D%5D%20%EB%AC%B4%EB%A3%8C%20%EC%83%81%EB%8B%B4%C2%B7%EA%B2%AC%EC%A0%81%20%EC%9A%94%EC%B2%AD&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EA%B5%AD%EA%B0%80%20R%26D%20%EC%97%B0%EA%B5%AC%EB%B9%84%20%EC%A0%90%EA%B2%80%20%EB%AC%B4%EB%A3%8C%20%EC%83%81%EB%8B%B4%C2%B7%EA%B2%AC%EC%A0%81%EC%9D%84%20%EC%9A%94%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%0D%0A%0D%0A%ED%9A%8C%EC%82%AC%EB%AA%85%3A%20%0D%0A%EC%88%98%ED%96%89%20%EA%B3%BC%EC%A0%9C%EB%AA%85%3A%20%0D%0A%EA%B3%BC%EC%A0%9C%20%EA%B8%B0%EA%B0%84%28%EC%9E%94%EC%97%AC%EA%B8%B0%EA%B0%84%29%3A%20%0D%0A%EB%8B%B4%EB%8B%B9%EC%9E%90%3A%20%0D%0A">무료 상담</a>
+      <a class="btn btn-blue btn-sm" href="mailto:big140730@gmail.com?subject=%5B%EA%B5%AD%EA%B0%80R%26D%5D%2048%EC%8B%9C%EA%B0%84%20%EB%AC%B4%EB%A3%8C%201%EA%B1%B4%20%EC%8B%A4%EC%B8%A1%20%EC%A7%84%EB%8B%A8%20%EC%83%98%ED%94%8C%20%EC%8B%A0%EC%B2%AD&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EA%B5%AD%EA%B0%80%20R%26D%20%EC%97%B0%EA%B5%AC%EB%B9%84%2048%EC%8B%9C%EA%B0%84%20%EB%AC%B4%EB%A3%8C%201%EA%B1%B4%20%EC%8B%A4%EC%B8%A1%20%EC%A7%84%EB%8B%A8%20%EC%83%98%ED%94%8C%EC%9D%84%20%EC%8B%A0%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%0D%0A%0D%0A%ED%9A%8C%EC%82%AC%EB%AA%85%3A%0D%0A%EC%88%98%ED%96%89%20%EA%B3%BC%EC%A0%9C%EB%AA%85%3A%0D%0A%EA%B3%BC%EC%A0%9C%20%EA%B8%B0%EA%B0%84%28%EC%9E%94%EC%97%AC%EA%B8%B0%EA%B0%84%29%3A%0D%0A%EB%8B%B4%EB%8B%B9%EC%9E%90%3A%0D%0A%0D%0A%E2%80%BB%20%EC%B9%B4%EB%93%9C%20%EB%93%B1%EB%A1%9D%C2%B7%EA%B3%84%EC%95%BD%20%EC%97%86%EC%9D%B4%20%EC%A7%84%ED%96%89%EB%90%A9%EB%8B%88%EB%8B%A4.%20%EA%B3%BC%EC%A0%9C%201%EA%B1%B4%EC%9D%84%20%EA%B3%B5%EA%B0%9C%20%EC%A7%80%EC%A0%81%EC%82%AC%EB%A1%80%C2%B7%EC%B2%B4%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90%20%EB%8C%80%EC%A1%B0%ED%95%9C%20%EC%8B%A4%EC%B8%A1%20%EC%A7%84%EB%8B%A8%20%EC%83%98%ED%94%8C%201%EC%9E%A5%EC%9D%84%2048%EC%8B%9C%EA%B0%84%20%EC%95%88%EC%97%90%20%ED%9A%8C%EC%8B%A0%ED%95%B4%20%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">무료 1건 진단</a>
     </div>
   </div>
 </header>
@@ -312,8 +335,22 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding:24px 0 40px;}
       <span class="pill">2027-03-16 시행 · 국가연구개발혁신법 개정</span>
       <h1>국가 R&amp;D 연구비,<br><span class="blue">위탁정산 전에 매달 점검합니다</span></h1>
       <p class="sub"><b>제재부가금 5배 → 30배</b> · 참여제한 10년 → 20년 · <b>1회 진단 300,000원</b></p>
+            <div class="freebar" id="free-sample">
+        <div class="fb-txt">
+          <span class="fb-kick">먼저 무료로 — 카드·계약 불필요</span>
+          <div class="fb-title">48시간 무료 1건 실측 진단 샘플 신청</div>
+          <p class="fb-sub">회사명과 과제명을 보내면 <b>과제 1건</b>을 공개 지적사례·증빙 체크리스트에 대조해 <b>실측 진단 샘플 1장</b>으로 48시간 안에 회신합니다. <b>카드 등록·계약 없이</b> 시작합니다.</p>
+        </div>
+        <div class="fb-btn">
+          <a class="btn btn-blue" href="mailto:big140730@gmail.com?subject=%5B%EA%B5%AD%EA%B0%80R%26D%5D%2048%EC%8B%9C%EA%B0%84%20%EB%AC%B4%EB%A3%8C%201%EA%B1%B4%20%EC%8B%A4%EC%B8%A1%20%EC%A7%84%EB%8B%A8%20%EC%83%98%ED%94%8C%20%EC%8B%A0%EC%B2%AD&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EA%B5%AD%EA%B0%80%20R%26D%20%EC%97%B0%EA%B5%AC%EB%B9%84%2048%EC%8B%9C%EA%B0%84%20%EB%AC%B4%EB%A3%8C%201%EA%B1%B4%20%EC%8B%A4%EC%B8%A1%20%EC%A7%84%EB%8B%A8%20%EC%83%98%ED%94%8C%EC%9D%84%20%EC%8B%A0%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%0D%0A%0D%0A%ED%9A%8C%EC%82%AC%EB%AA%85%3A%0D%0A%EC%88%98%ED%96%89%20%EA%B3%BC%EC%A0%9C%EB%AA%85%3A%0D%0A%EA%B3%BC%EC%A0%9C%20%EA%B8%B0%EA%B0%84%28%EC%9E%94%EC%97%AC%EA%B8%B0%EA%B0%84%29%3A%0D%0A%EB%8B%B4%EB%8B%B9%EC%9E%90%3A%0D%0A%0D%0A%E2%80%BB%20%EC%B9%B4%EB%93%9C%20%EB%93%B1%EB%A1%9D%C2%B7%EA%B3%84%EC%95%BD%20%EC%97%86%EC%9D%B4%20%EC%A7%84%ED%96%89%EB%90%A9%EB%8B%88%EB%8B%A4.%20%EA%B3%BC%EC%A0%9C%201%EA%B1%B4%EC%9D%84%20%EA%B3%B5%EA%B0%9C%20%EC%A7%80%EC%A0%81%EC%82%AC%EB%A1%80%C2%B7%EC%B2%B4%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90%20%EB%8C%80%EC%A1%B0%ED%95%9C%20%EC%8B%A4%EC%B8%A1%20%EC%A7%84%EB%8B%A8%20%EC%83%98%ED%94%8C%201%EC%9E%A5%EC%9D%84%2048%EC%8B%9C%EA%B0%84%20%EC%95%88%EC%97%90%20%ED%9A%8C%EC%8B%A0%ED%95%B4%20%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">48시간 무료 1건 실측 진단 샘플 신청 →</a>
+          <p class="fb-note">또는 <a href="#check">5문항 셀프체크</a> · <a href="assets/rnd_checklist.pdf" target="_blank" rel="noopener">체크리스트 PDF</a> · <a href="https://big140730.github.io/b2b-tools/assets/2027_b2b_portfolio_onepager_ua1.pdf" target="_blank" rel="noopener">자체 검증 실측 샘플 PDF/UA-1 (106/106 PASS)</a></p>
+        </div>
+      </div>
+      <div class="trustbar" role="note" aria-label="운영·결제 안내">
+        <span class="tb-badge">운영·결제</span>
+        <span class="tb-text"><b>운영: 컴퍼니(jun)</b> · 사업자등록번호 <span class="nw">106-40-74733</span> · 세금계산서 발행 / 계좌이체 즉시 계약 가능 · 첫 고객 파일럿 조건 상담</span>
+      </div>
       <div class="hero-cta">
-        <a class="btn btn-blue btn-lg" href="mailto:big140730@gmail.com?subject=%5B%EA%B5%AD%EA%B0%80R%26D%5D%20%EB%AC%B4%EB%A3%8C%20%EC%83%81%EB%8B%B4%C2%B7%EA%B2%AC%EC%A0%81%20%EC%9A%94%EC%B2%AD&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EA%B5%AD%EA%B0%80%20R%26D%20%EC%97%B0%EA%B5%AC%EB%B9%84%20%EC%A0%90%EA%B2%80%20%EB%AC%B4%EB%A3%8C%20%EC%83%81%EB%8B%B4%C2%B7%EA%B2%AC%EC%A0%81%EC%9D%84%20%EC%9A%94%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%0D%0A%0D%0A%ED%9A%8C%EC%82%AC%EB%AA%85%3A%20%0D%0A%EC%88%98%ED%96%89%20%EA%B3%BC%EC%A0%9C%EB%AA%85%3A%20%0D%0A%EA%B3%BC%EC%A0%9C%20%EA%B8%B0%EA%B0%84%28%EC%9E%94%EC%97%AC%EA%B8%B0%EA%B0%84%29%3A%20%0D%0A%EB%8B%B4%EB%8B%B9%EC%9E%90%3A%20%0D%0A">무료 상담·견적 메일</a>
         <a class="btn btn-ghost btn-lg" href="#check">5문항 셀프체크</a>
         <a class="btn btn-ghost btn-lg" href="assets/rnd_checklist.pdf" target="_blank" rel="noopener">체크리스트 PDF 보기</a>
       </div>
@@ -505,20 +542,21 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding:24px 0 40px;}
 
   <section class="sec" id="apply">
     <div class="wrap">
-      <div class="sec-head"><h2>무료 상담·견적 신청</h2><span class="tag">4단계</span></div>
+      <div class="sec-head"><h2>48시간 무료 1건 실측 진단 샘플 신청</h2><span class="tag">4단계 · 카드·계약 불필요</span></div>
       <div class="flow">
         <div class="step"><div class="s">STEP 1</div><div class="t">메일 회신</div><div class="d">‘진단’ 또는 ‘운영관리’만 적어 보내 주세요</div></div>
-        <div class="step"><div class="s">STEP 2</div><div class="t">30분 범위 확인</div><div class="d">과제·예산·담당자 현황 확인</div></div>
-        <div class="step"><div class="s">STEP 3</div><div class="t">1주 내 진단 리포트</div><div class="d">불인정 위험 상·중·하 + 조치 권고 1장</div></div>
+        <div class="step"><div class="s">STEP 2</div><div class="t">48시간 무료 샘플 1장</div><div class="d">과제 1건 공개 지적사례·체크리스트 대조 실측 진단 샘플 1장 회신 · 카드·계약 불필요</div></div>
+        <div class="step"><div class="s">STEP 3</div><div class="t">1회 진단·견적</div><div class="d">1회 진단 300,000원 결과와 견적서</div></div>
         <div class="step"><div class="s">STEP 4</div><div class="t">월간 운영관리 시작</div><div class="d">매달 4단계 점검 + 월간 리포트</div></div>
       </div>
       <div class="apply-bar">
-        <div class="txt">회사명과 과제명만 적어 ‘진단’ 또는 ‘운영관리’라고 회신해 주세요. 범위를 확인한 뒤 견적서를 보내 드립니다.<span>무료 상담·견적 — 계약 전에 범위·일정·금액을 문서로 먼저 확인합니다.</span></div>
+        <div class="txt">회사명과 과제명만 보내주세요. 과제 1건 기준 실측 진단 샘플 1장을 48시간 안에 메일로 보내 드립니다.<span>운영: 컴퍼니(jun) · 세금계산서 발행 / 계좌이체 즉시 계약 가능 · 첫 고객 파일럿 조건 상담 · 카드·계약 불필요</span></div>
         <div class="btns">
-          <a class="btn btn-blue" href="mailto:big140730@gmail.com?subject=%5B%EA%B5%AD%EA%B0%80R%26D%5D%20%EB%AC%B4%EB%A3%8C%20%EC%83%81%EB%8B%B4%C2%B7%EA%B2%AC%EC%A0%81%20%EC%9A%94%EC%B2%AD&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EA%B5%AD%EA%B0%80%20R%26D%20%EC%97%B0%EA%B5%AC%EB%B9%84%20%EC%A0%90%EA%B2%80%20%EB%AC%B4%EB%A3%8C%20%EC%83%81%EB%8B%B4%C2%B7%EA%B2%AC%EC%A0%81%EC%9D%84%20%EC%9A%94%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%0D%0A%0D%0A%ED%9A%8C%EC%82%AC%EB%AA%85%3A%20%0D%0A%EC%88%98%ED%96%89%20%EA%B3%BC%EC%A0%9C%EB%AA%85%3A%20%0D%0A%EA%B3%BC%EC%A0%9C%20%EA%B8%B0%EA%B0%84%28%EC%9E%94%EC%97%AC%EA%B8%B0%EA%B0%84%29%3A%20%0D%0A%EB%8B%B4%EB%8B%B9%EC%9E%90%3A%20%0D%0A">무료 상담·견적 메일 보내기</a>
+          <a class="btn btn-blue" href="mailto:big140730@gmail.com?subject=%5B%EA%B5%AD%EA%B0%80R%26D%5D%2048%EC%8B%9C%EA%B0%84%20%EB%AC%B4%EB%A3%8C%201%EA%B1%B4%20%EC%8B%A4%EC%B8%A1%20%EC%A7%84%EB%8B%A8%20%EC%83%98%ED%94%8C%20%EC%8B%A0%EC%B2%AD&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EA%B5%AD%EA%B0%80%20R%26D%20%EC%97%B0%EA%B5%AC%EB%B9%84%2048%EC%8B%9C%EA%B0%84%20%EB%AC%B4%EB%A3%8C%201%EA%B1%B4%20%EC%8B%A4%EC%B8%A1%20%EC%A7%84%EB%8B%A8%20%EC%83%98%ED%94%8C%EC%9D%84%20%EC%8B%A0%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%0D%0A%0D%0A%ED%9A%8C%EC%82%AC%EB%AA%85%3A%0D%0A%EC%88%98%ED%96%89%20%EA%B3%BC%EC%A0%9C%EB%AA%85%3A%0D%0A%EA%B3%BC%EC%A0%9C%20%EA%B8%B0%EA%B0%84%28%EC%9E%94%EC%97%AC%EA%B8%B0%EA%B0%84%29%3A%0D%0A%EB%8B%B4%EB%8B%B9%EC%9E%90%3A%0D%0A%0D%0A%E2%80%BB%20%EC%B9%B4%EB%93%9C%20%EB%93%B1%EB%A1%9D%C2%B7%EA%B3%84%EC%95%BD%20%EC%97%86%EC%9D%B4%20%EC%A7%84%ED%96%89%EB%90%A9%EB%8B%88%EB%8B%A4.%20%EA%B3%BC%EC%A0%9C%201%EA%B1%B4%EC%9D%84%20%EA%B3%B5%EA%B0%9C%20%EC%A7%80%EC%A0%81%EC%82%AC%EB%A1%80%C2%B7%EC%B2%B4%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90%20%EB%8C%80%EC%A1%B0%ED%95%9C%20%EC%8B%A4%EC%B8%A1%20%EC%A7%84%EB%8B%A8%20%EC%83%98%ED%94%8C%201%EC%9E%A5%EC%9D%84%2048%EC%8B%9C%EA%B0%84%20%EC%95%88%EC%97%90%20%ED%9A%8C%EC%8B%A0%ED%95%B4%20%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">48시간 무료 1건 실측 진단 샘플 신청</a>
           <button class="btn btn-ghost" type="button" id="copyMail">big140730@gmail.com 복사</button>
         </div>
       </div>
+      <p class="price-note">실측 샘플 — <a href="assets/rnd_checklist.pdf" target="_blank" rel="noopener">연구비 불인정 위험 체크리스트 PDF</a> · <a href="https://big140730.github.io/b2b-tools/assets/2027_b2b_portfolio_onepager_ua1.pdf" target="_blank" rel="noopener">자체 검증 통합 포트폴리오 PDF/UA-1 태그본 (veraPDF 106/106 PASS)</a></p>
     </div>
   </section>
 
@@ -572,7 +610,7 @@ footer{margin-top:26px;border-top:1px solid var(--line);padding:24px 0 40px;}
       </div>
       <div class="foot-links">
         <a class="foot-mail" href="guide/">실무 가이드 읽기 →</a>
-        <a class="foot-mail" href="mailto:big140730@gmail.com?subject=%5B%EA%B5%AD%EA%B0%80R%26D%5D%20%EB%AC%B4%EB%A3%8C%20%EC%83%81%EB%8B%B4%C2%B7%EA%B2%AC%EC%A0%81%20%EC%9A%94%EC%B2%AD&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EA%B5%AD%EA%B0%80%20R%26D%20%EC%97%B0%EA%B5%AC%EB%B9%84%20%EC%A0%90%EA%B2%80%20%EB%AC%B4%EB%A3%8C%20%EC%83%81%EB%8B%B4%C2%B7%EA%B2%AC%EC%A0%81%EC%9D%84%20%EC%9A%94%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%0D%0A%0D%0A%ED%9A%8C%EC%82%AC%EB%AA%85%3A%20%0D%0A%EC%88%98%ED%96%89%20%EA%B3%BC%EC%A0%9C%EB%AA%85%3A%20%0D%0A%EA%B3%BC%EC%A0%9C%20%EA%B8%B0%EA%B0%84%28%EC%9E%94%EC%97%AC%EA%B8%B0%EA%B0%84%29%3A%20%0D%0A%EB%8B%B4%EB%8B%B9%EC%9E%90%3A%20%0D%0A">무료 상담·견적 메일 →</a>
+        <a class="foot-mail" href="mailto:big140730@gmail.com?subject=%5B%EA%B5%AD%EA%B0%80R%26D%5D%2048%EC%8B%9C%EA%B0%84%20%EB%AC%B4%EB%A3%8C%201%EA%B1%B4%20%EC%8B%A4%EC%B8%A1%20%EC%A7%84%EB%8B%A8%20%EC%83%98%ED%94%8C%20%EC%8B%A0%EC%B2%AD&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EA%B5%AD%EA%B0%80%20R%26D%20%EC%97%B0%EA%B5%AC%EB%B9%84%2048%EC%8B%9C%EA%B0%84%20%EB%AC%B4%EB%A3%8C%201%EA%B1%B4%20%EC%8B%A4%EC%B8%A1%20%EC%A7%84%EB%8B%A8%20%EC%83%98%ED%94%8C%EC%9D%84%20%EC%8B%A0%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%0D%0A%0D%0A%ED%9A%8C%EC%82%AC%EB%AA%85%3A%0D%0A%EC%88%98%ED%96%89%20%EA%B3%BC%EC%A0%9C%EB%AA%85%3A%0D%0A%EA%B3%BC%EC%A0%9C%20%EA%B8%B0%EA%B0%84%28%EC%9E%94%EC%97%AC%EA%B8%B0%EA%B0%84%29%3A%0D%0A%EB%8B%B4%EB%8B%B9%EC%9E%90%3A%0D%0A%0D%0A%E2%80%BB%20%EC%B9%B4%EB%93%9C%20%EB%93%B1%EB%A1%9D%C2%B7%EA%B3%84%EC%95%BD%20%EC%97%86%EC%9D%B4%20%EC%A7%84%ED%96%89%EB%90%A9%EB%8B%88%EB%8B%A4.%20%EA%B3%BC%EC%A0%9C%201%EA%B1%B4%EC%9D%84%20%EA%B3%B5%EA%B0%9C%20%EC%A7%80%EC%A0%81%EC%82%AC%EB%A1%80%C2%B7%EC%B2%B4%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%8A%B8%EC%97%90%20%EB%8C%80%EC%A1%B0%ED%95%9C%20%EC%8B%A4%EC%B8%A1%20%EC%A7%84%EB%8B%A8%20%EC%83%98%ED%94%8C%201%EC%9E%A5%EC%9D%84%2048%EC%8B%9C%EA%B0%84%20%EC%95%88%EC%97%90%20%ED%9A%8C%EC%8B%A0%ED%95%B4%20%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">48시간 무료 샘플 신청 →</a>
         <a class="foot-mail" href="mailto:big140730@gmail.com">big140730@gmail.com</a>
         <a class="foot-mail" href="https://big140730.github.io/b2b-tools/" target="_blank" rel="noopener">전체 무료 도구 허브 →</a>
       </div>
